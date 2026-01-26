@@ -1,0 +1,10 @@
+[
+    {
+        "path": "/admin",
+        "name": "admin",
+        "source": "/admin/index.vue",
+        "icon": "home",
+        "redirect": "/admin/home",
+        "children": []
+    }
+]
