@@ -93,7 +93,7 @@ const onFinish = (values: any) => {
       }
 
       // 通知更新信息
-      api.update({
+      api.updateInfo({
         headers: { token },
         data: { token }
       }).then(() => {
