@@ -23,7 +23,7 @@
             <!--分页-->
             <template v-if="computedDataSource && computedDataSource.length > 0">
                 <div class="a-page-box">
-                    <a-pagination :current="index" :page-size="size" :total="total" :show-total="() => `共计 ${total} 条`"
+                    <a-pagination :current="pageIndex" :page-size="pageSize" :total="total" :show-total="() => `共计 ${total} 条`"
                         @change="onChange" />
                 </div>
             </template>
@@ -43,8 +43,8 @@ const props = withDefaults(defineProps<{
     dataSource?: any[] | { value: any[] },
     onPageChange?: (index: number, size: number) => void,
     pagination?: {
-        index: number,
-        size: number,
+        pageIndex: number,
+        pageSize: number,
         total: number
     }
 }>(), {});
@@ -65,9 +65,11 @@ const computedDataSource = computed(() => {
 });
 
 // 分页
-const size = computed(() => props.pagination?.size || 0);
-const index = computed(() => props.pagination?.index || 1);
+const pageSize = computed(() => props.pagination?.pageSize || 10);
+const pageIndex = computed(() => props.pagination?.pageIndex || 1);
 const total = computed(() => props.pagination?.total || 0);
+// 添加 size 计算属性以避免警告
+const size = computed(() => props.pagination?.pageSize || 10);
 const onChange = (current: number, pageSize: number) => {
     // 调用父组件传递的 onPageChange 函数
     if (props.onPageChange) {

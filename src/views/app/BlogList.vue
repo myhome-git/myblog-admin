@@ -44,8 +44,8 @@ const router = useRouter();
 // 数据源
 const dataSource = ref([]);
 const pagination = ref({
-    size: 10,
-    index: 1,
+    pageSize: 10,
+    pageIndex: 1,
     total: 0
 });
 const isServerResult = ref({
@@ -82,8 +82,8 @@ const handleGetList = () => {
         val.total = res.total;
         //如果没有数据，则跳回上一页
         if (result.length < 1) {
-            if (val.index > 1) {
-                val.index = val.index - 1;
+            if (val.pageIndex > 1) {
+                val.pageIndex = val.pageIndex - 1;
                 setTimeout(() => {
                     handleGetList();
                 }, 100);
@@ -101,12 +101,12 @@ const handleGetList = () => {
 // 分页回调
 const onPageChange = (index: number, size: number) => {
     const value = pagination.value;
-    value.index = index;
-    value.size = size;
+    value.pageIndex = index;
+    value.pageSize = size;
     // 使用 Vue Router 更新查询参数
     handleItemClick({
-        index: value.index.toString(),
-        size: value.size.toString()
+        pageIndex: value.pageIndex.toString(),
+        pageSize: value.pageSize.toString()
     }, '/app/blogs', router)
     handleGetList();
 };
@@ -128,8 +128,8 @@ onMounted(async () => {
     await nextTick(() => {
         // console.log('DOM 渲染完成');
         // 从 URL 参数中读取分页信息
-        let index = route.query.index as string;
-        let size = route.query.size as string;
+        let index = route.query.pageIndex as string;
+        let size = route.query.pageSize as string;
         // 如果 URL 参数不存在，则使用默认值
         if (!isValidValue(index)) {
             index = `1`;
@@ -138,10 +138,10 @@ onMounted(async () => {
             size = `10`;
         }
         if (index) {
-            pagination.value.index = parseInt(index, 10);
+            pagination.value.pageIndex = parseInt(index, 10);
         }
         if (size) {
-            pagination.value.size = Math.min(20, parseInt(size, 10));
+            pagination.value.pageSize = Math.min(20, parseInt(size, 10));
         }
         // console.log(pagination.value);
         handleGetList();
@@ -151,8 +151,8 @@ onMounted(async () => {
 // 监听路由变化，重新获取数据
 watch(route, (to, from) => {
     // 从 URL 参数中读取分页信息
-    let index = to.query.index as string;
-    let size = to.query.size as string;
+    let index = to.query.pageIndex as string;
+    let size = to.query.pageSize as string;
     let classId = to.query.classId as string;
 
     // 如果 URL 参数不存在，则使用默认值
@@ -163,10 +163,10 @@ watch(route, (to, from) => {
         size = `10`;
     }
     if (index) {
-        pagination.value.index = parseInt(index, 10);
+        pagination.value.pageIndex = parseInt(index, 10);
     }
     if (size) {
-        pagination.value.size = Math.min(20, parseInt(size, 10));
+        pagination.value.pageSize = Math.min(20, parseInt(size, 10));
     }
 
     // 重新获取数据
