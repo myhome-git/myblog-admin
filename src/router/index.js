@@ -27,14 +27,16 @@ router.beforeEach(async(to, from, next) => {
       const routeAPI = await api.menu({ data: { pCode: 'SYSTEM_BLOG_MENU' } })
       const menu = (routeAPI || []).map((item) => ({
         path: item.router,
-        name: item.name,
+        name: item.name || item.title,
         source: `${item.source}/index.vue`,
         icon: item.iconName,
         visible: item.visible,
       }))
       routesConf.map((item) => {
         // eslint-disable-next-line no-underscore-dangle
-        if(item.__name === 'admin'){
+        if(item.path === '/admin'){
+          // eslint-disable-next-line no-underscore-dangle
+          item.name = item.title
           item.children.push(...menu)
         }
       })

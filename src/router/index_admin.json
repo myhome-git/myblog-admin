@@ -1,7 +1,7 @@
 [
     {
         "path": "/admin",
-        "name": "admin",
+        "title": "管理后台",
         "source": "/admin/index.vue",
         "icon": "home",
         "redirect": "/admin/home",

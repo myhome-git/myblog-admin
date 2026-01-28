@@ -63,6 +63,7 @@ const loading = ref(false);
 
 const onFinish = (values: any) => {
   loading.value = true;
+  console.log(api)
   try {
     api.login({
       data: formState
@@ -81,8 +82,8 @@ const onFinish = (values: any) => {
         }
       })
       saveStorage.setValue('SYSTEM_APP', JSON.stringify(content.SYSTEM_APP))
-	  saveStorage.setValue('token', content.token)
-	  token = content.token
+      saveStorage.setValue('token', content.token)
+      token = content.token
 
       // 记住功能
       if (formState.remember) {
@@ -93,7 +94,7 @@ const onFinish = (values: any) => {
 
       // 通知更新信息
       api.update({
-		headers: { token },
+        headers: { token },
         data: { token }
       }).then(() => {
         success_href ? location.href = success_href : null
