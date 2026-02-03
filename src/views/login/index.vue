@@ -32,7 +32,7 @@ if(isValidValue(token)){
       if(!content || !content.server){
         debugger
       }
-      location.href = `//${content.server}/login?source=${location.href}`
+      location.href = `${content.server}/login?source=${location.href}`
     }).catch((err: any) => {
       console.log(err)
     })
