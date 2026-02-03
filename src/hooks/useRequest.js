@@ -28,8 +28,8 @@ service.interceptors.request.use(config => {
             tempHeader[item.key] = saveStorage.getValue(item.key)
         })
         Object.assign(config.headers, { token, SYSTEM_APP: JSON.stringify(tempHeader) })
-    }catch(error){
-        console.warn(error)
+    }catch{
+
     }
     Object.assign(config.headers, { token })
     return config
@@ -47,7 +47,7 @@ service.interceptors.response.use((response) => {
     throw new Error(message)
 }, (error) => {
     if (error.status === 401) {
-        saveStorage.removeTokenValue()
+        saveStorage.removeAll()
         location.href = '/login'
         return
     }

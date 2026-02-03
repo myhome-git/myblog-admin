@@ -27,7 +27,15 @@ if(isValidValue(token)){
     })
   }else{
     console.error('未发现token')
-    location.href = `http://localhost:25170/login?source=${location.href}`
+    api.getLogin().then((resp: any) => {
+      const { content } = resp
+      if(!content || !content.server){
+        debugger
+      }
+      location.href = `//${content.server}/login?source=${location.href}`
+    }).catch((err: any) => {
+      console.log(err)
+    })
   }
 }
 

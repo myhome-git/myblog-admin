@@ -48,6 +48,9 @@ export default function useStorage(config = {}) {
   function removeTokenValue(){
     return defaultConf['sessionStorage'].removeItem(getTokenName())
   }
+  function removeAll(){
+    return defaultConf['sessionStorage'].clear()
+  }
 
   const user = computed(() => getValue('user'))
   const system = computed(() => getValue('system'))
@@ -67,6 +70,7 @@ export default function useStorage(config = {}) {
     getTokenName,
     setTokenValue,
     getTokenValue,
-    removeTokenValue
+    removeTokenValue,
+    removeAll
   }
 }

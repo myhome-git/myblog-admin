@@ -1,5 +1,5 @@
 import { createApi } from '@/hooks/useApi'
 export default createApi({
-  login: '/sys-api/user-verification',
+  getLogin: '/api/user-verification/get-login',
   updateInfo: '/api/user-verification/update',
 })
