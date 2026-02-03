@@ -38,6 +38,11 @@ router.beforeEach(async(to, from, next) => {
           // eslint-disable-next-line no-underscore-dangle
           item.name = item.title
           item.children.push(...menu)
+          // item.children.map((i) => {
+          //   // eslint-disable-next-line no-underscore-dangle
+          //   i.name = i.__name = i.__name || i.title
+          //   return i
+          // })
         }
       })
       const menuRouter = updateRouterRource(routesConf, '')
